@@ -15,7 +15,7 @@ import {
 const email = "aq579733@gmail.com";
 const linkedin = "https://www.linkedin.com/in/abdul-qadeer-887332242/";
 const github = "https://github.com/qdr108";
-const interview = `mailto:${email}?subject=React%20Native%20Opportunity%20-%20Abdul%20Qadeer`;
+const interview = `mailto:${email}?subject=Software%20Engineering%20Opportunity%20-%20Abdul%20Qadeer`;
 
 const projects = [
   {
@@ -113,12 +113,46 @@ const projects = [
   },
 ];
 
+const previousExperience = [
+  {
+    company: "Instant Solutions Lab",
+    role: "Senior Software Engineer",
+    period: "Oct 2023 – Oct 2024",
+    description:
+      "Built production React Native features with TypeScript and Redux Toolkit; integrated REST APIs, Firebase, authentication, notifications, and deep links.",
+  },
+  {
+    company: "Regex Dot Private Limited",
+    role: "Software Engineer (React Native / React.js)",
+    period: "Feb 2023 – Oct 2023",
+    description:
+      "Developed mobile and web features with React Native, React.js, and JavaScript, including REST API integrations, authentication flows, forms, and state management.",
+  },
+  {
+    company: "Strugbits",
+    role: "JavaScript Developer",
+    period: "Jan 2022 – Feb 2023",
+    description:
+      "Built React.js web interfaces, reusable components, and responsive layouts using JavaScript, HTML, and CSS; integrated REST APIs and managed frontend state.",
+  },
+];
+
 const expertise = [
   {
     title: "Mobile engineering",
     items: "React Native, TypeScript, Redux Toolkit, iOS & Android",
     detail:
       "Cross-platform implementation and maintainable mobile architecture.",
+  },
+  {
+    title: "Web development",
+    items: "React.js, Next.js, JavaScript, HTML, CSS",
+    detail: "Responsive web interfaces, reusable components, and API integration.",
+  },
+  {
+    title: "Backend & databases",
+    items: "Node.js, Express.js, MongoDB, REST APIs, JWT Auth",
+    detail: "Hands-on backend development and database experience alongside frontend delivery.",
   },
   {
     title: "Payments & subscriptions",
@@ -131,10 +165,10 @@ const expertise = [
     detail: "Messaging, authenticated flows and real-time mobile interactions.",
   },
   {
-    title: "Device features & releases",
-    items: "Google Maps, Geolocation, Vision Camera, TestFlight",
+    title: "Device features & deployment",
+    items: "Google Maps, Geolocation, Camera Flows, Hostinger, TestFlight",
     detail:
-      "Device integrations and delivery through App Store Connect and Google Play Console.",
+      "Website hosting on Hostinger, device integrations, and releases through App Store Connect and Google Play Console.",
   },
 ];
 
@@ -170,14 +204,20 @@ export default function Home() {
           <h1 id="hero-title">
             Abdul Qadeer
             <span>
-              React Native Engineer
+              Senior Software Engineer
               <br />
-              &amp; Team Lead.
+              React Native Team Lead &amp; Full-Stack Developer.
             </span>
           </h1>
           <p className="hero-description">
-            I build and ship iOS &amp; Android apps, integrate complex mobile
-            features, and lead teams from implementation to store release.
+            5+ years of experience across mobile and web development. I currently
+            lead a 3-developer React Native team at OPUS GEEKS, with hands-on
+            ownership of architecture, code reviews, mentoring, and production releases.
+          </p>
+          <p className="hero-description">
+            I also work with React.js, Next.js, Node.js, Express.js, and MongoDB,
+            with website hosting experience on Hostinger. I bring web and backend
+            knowledge to building products across the stack.
           </p>
           <div className="hero-actions">
             <a className="button primary" href={interview}>
@@ -208,7 +248,7 @@ export default function Home() {
           <div className="proof-strip">
             <div>
               <strong>5+</strong>
-              <span>Years in mobile engineering</span>
+              <span>Years in software development</span>
             </div>
             <div>
               <strong>6</strong>
@@ -338,8 +378,9 @@ export default function Home() {
                 Accountable team lead.
               </h2>
               <p className="section-copy">
-                I stay close to the code while helping developers turn product
-                priorities into coordinated mobile releases.
+                I combine hands-on mobile, web, and backend experience with
+                team leadership. At OPUS GEEKS, I guide a React Native team from
+                planning and architecture through production releases.
               </p>
               <a
                 className="text-link"
@@ -354,7 +395,7 @@ export default function Home() {
               <p className="current-role">Current role</p>
               <h3>Team Lead React Native Engineer</h3>
               <p className="company">
-                Opus Geeks <span>Team of 3 developers</span>
+                OPUS GEEKS <span>Oct 2024 – Present · Team of 3 developers</span>
               </p>
               <div className="responsibility">
                 <span>01</span>
@@ -386,6 +427,18 @@ export default function Home() {
                   </p>
                 </div>
               </div>
+              <div className="career-history">
+                <h4>Previous experience</h4>
+                {previousExperience.map((job) => (
+                  <article className="career-entry" key={job.company}>
+                    <h3>{job.role}</h3>
+                    <p className="company">
+                      {job.company} <span>{job.period}</span>
+                    </p>
+                    <p>{job.description}</p>
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -401,9 +454,9 @@ export default function Home() {
                 <h2 id="skills-title">The stack behind the work.</h2>
               </div>
               <p>
-                From mobile features to payments,
+                Mobile, web, backend, and database development.
                 <br />
-                device integrations and release operations.
+                From implementation to hosting and store releases.
               </p>
             </div>
             <div className="expertise-grid">
@@ -426,11 +479,11 @@ export default function Home() {
           <div className="container contact-layout">
             <div>
               <p className="eyebrow">04 / Let&apos;s connect</p>
-              <h2 id="contact-title">Your next mobile engineer.</h2>
+              <h2 id="contact-title">Let’s build your next product.</h2>
               <p>
-                Open to remote React Native engineering and team lead roles with
-                international teams. Let&apos;s talk about your product, team
-                and the role.
+                Open to remote Senior Software Engineer, React Native Team Lead,
+                and Full-Stack Developer roles with international teams. Let&apos;s
+                talk about your mobile app, web platform, or backend needs.
               </p>
               <a className="button primary" href={interview}>
                 <Mail size={18} /> Start a conversation{" "}
@@ -473,7 +526,7 @@ export default function Home() {
       </main>
       <footer className="container footer">
         <span>
-          Abdul Qadeer <span className="footer-dot">/</span> React Native
+          Abdul Qadeer <span className="footer-dot">/</span> Senior Software
           Engineer
         </span>
         <a href="#main">

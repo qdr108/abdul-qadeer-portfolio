@@ -14,11 +14,20 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Abdul Qadeer | Team Lead React Native Engineer",
+  title: "Abdul Qadeer | Senior Software Engineer & React Native Team Lead",
   description:
-    "React Native Engineer and Team Lead with 5+ years of experience. Explore six mobile projects, payments and Firebase integrations, and iOS and Android release experience. Open to remote roles worldwide.",
+    "Senior Software Engineer with 5+ years of experience. React Native Team Lead and Full-Stack Developer working with React.js, Next.js, Node.js, Express.js, MongoDB, and Hostinger. Open to remote roles worldwide.",
   keywords: [
     "Abdul Qadeer",
+    "Senior Software Engineer",
+    "Full-Stack Developer",
+    "React Native Team Lead",
+    "React.js",
+    "Next.js",
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+    "Hostinger",
     "React Native Engineer",
     "React Native Developer",
     "Mobile Team Lead",
@@ -29,17 +38,17 @@ export const metadata: Metadata = {
     "Remote",
   ],
   openGraph: {
-    title: "Abdul Qadeer | React Native Engineer & Team Lead",
+    title: "Abdul Qadeer | Senior Software Engineer & Full-Stack Developer",
     description:
-      "5+ years in mobile engineering. Six selected projects. Hands-on leadership and iOS & Android delivery. Open to remote opportunities.",
+      "5+ years across mobile and web development. React Native team leadership with React.js, Next.js, Node.js, Express.js, and MongoDB experience. Open to remote opportunities.",
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary",
-    title: "Abdul Qadeer | React Native Engineer & Team Lead",
+    title: "Abdul Qadeer | Senior Software Engineer & Full-Stack Developer",
     description:
-      "React Native, TypeScript, payments and production mobile releases. Open to remote opportunities worldwide.",
+      "Senior Software Engineer, React Native Team Lead and Full-Stack Developer. Mobile, web, and backend experience. Open to remote opportunities worldwide.",
   },
 };
 
