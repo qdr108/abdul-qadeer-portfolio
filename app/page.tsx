@@ -16,8 +16,22 @@ const email = "aq579733@gmail.com";
 const linkedin = "https://www.linkedin.com/in/abdul-qadeer-887332242/";
 const github = "https://github.com/qdr108";
 const interview = `mailto:${email}?subject=Software%20Engineering%20Opportunity%20-%20Abdul%20Qadeer`;
+const projectInquiry = `mailto:${email}?subject=Project%20Inquiry%20-%20Abdul%20Qadeer`;
 
-const projects = [
+type Project = {
+  id: string;
+  name: string;
+  category: string;
+  description: string;
+  contributions?: string[];
+  stack?: string[];
+  tone: "rose" | "green" | "yellow" | "blue";
+} & (
+  | { appStore: string; playStore?: string; iosPending?: never }
+  | { appStore?: never; playStore: string; iosPending?: true }
+);
+
+const projects: Project[] = [
   {
     id: "6712045315",
     name: "Wedstimate",
@@ -34,6 +48,36 @@ const projects = [
     playStore:
       "https://play.google.com/store/apps/details?id=com.wedstimatemobileapp&hl=en",
     tone: "rose",
+  },
+  {
+    id: "6807081223",
+    name: "AIPA Age in Place Analysis",
+    category: "Home safety & accessibility",
+    description:
+      "Guides homeowners and professionals through room-by-room assessments, turning photos, notes, and safety concerns into a report.",
+    contributions: [
+      "Integrated Google Cloud Translation and added language support.",
+      "Improved purchase verification and feedback during in-app checkout.",
+    ],
+    stack: ["React Native", "TypeScript", "Google Cloud Translation", "In-App Purchases"],
+    appStore: "https://apps.apple.com/us/app/aipa-age-in-place-analysis/id6807081223",
+    playStore: "https://play.google.com/store/apps/details?id=com.aipe.co",
+    tone: "blue",
+  },
+  {
+    id: "1558076083",
+    name: "Jitt Entertainment",
+    category: "Video contests",
+    description:
+      "A platform where creators submit videos, share challenges, and compete in talent contests.",
+    contributions: [
+      "Built competition deep links so shared links open the relevant contest.",
+      "Refactored Adapty integration and improved expired-session handling.",
+    ],
+    stack: ["React Native", "Deep Linking", "Adapty"],
+    appStore: "https://apps.apple.com/us/app/jitt-entertainment-contest/id1558076083",
+    playStore: "https://play.google.com/store/apps/details?id=com.jittentertainment1",
+    tone: "yellow",
   },
   {
     id: "6755741544",
@@ -109,7 +153,63 @@ const projects = [
     ],
     stack: ["React Native", "TypeScript", "Vision Camera", "Firebase"],
     appStore: "https://apps.apple.com/us/app/eyeq-app/id6758163806",
+    playStore: "https://play.google.com/store/apps/details?id=com.eyeApp.co",
     tone: "rose",
+  },
+  {
+    id: "1671446726",
+    name: "HourlyPresence",
+    category: "Daily scripture & reminders",
+    description:
+      "A Bible verse app that delivers hourly scripture, with reminders users can set around their day.",
+    contributions: [
+      "Implemented notification handling and permissions for iOS and Android.",
+      "Updated Firebase messaging configuration and supported mobile releases.",
+    ],
+    stack: ["React Native", "Firebase Cloud Messaging"],
+    appStore: "https://apps.apple.com/us/app/hourlypresence-bible-verse-app/id1671446726",
+    playStore: "https://play.google.com/store/apps/details?id=com.newhourlypresence.app",
+    tone: "blue",
+  },
+  {
+    id: "6798393948",
+    name: "CampSwap",
+    category: "Outdoor marketplace",
+    description:
+      "Helps campers transfer unused campsite reservations, buy and sell used gear, and share trip reports with the community.",
+    appStore: "https://apps.apple.com/us/app/campswap/id6798393948",
+    playStore: "https://play.google.com/store/apps/details?id=com.campswap.app",
+    tone: "green",
+  },
+  {
+    id: "race-tracker",
+    name: "RaceTracker",
+    category: "Motorsports discovery",
+    description:
+      "Helps motorsports fans find tracks and racing events across the continental United States.",
+    contributions: [
+      "Implemented in-app subscriptions and improved the free-trial flow.",
+      "Configured Android release signing and enabled R8 code shrinking.",
+    ],
+    stack: ["React Native", "Google Play Billing", "Android R8"],
+    playStore: "https://play.google.com/store/apps/details?id=org.RaceTracker.co",
+    iosPending: true,
+    tone: "rose",
+  },
+  {
+    id: "my-virtual-closet",
+    name: "My Virtual Closet",
+    category: "Digital wardrobe",
+    description:
+      "A digital wardrobe for organizing clothes, saving outfits, and managing closets for family members.",
+    contributions: [
+      "Implemented subscription management and billing integration.",
+      "Improved family closet navigation and added notification filtering.",
+    ],
+    stack: ["React Native", "TypeScript", "In-App Purchases"],
+    playStore: "https://play.google.com/store/apps/details?id=com.myvirtualcloset.app.co",
+    iosPending: true,
+    tone: "yellow",
   },
 ];
 
@@ -199,7 +299,7 @@ export default function Home() {
       <main id="main">
         <section className="hero container" aria-labelledby="hero-title">
           <p className="availability">
-            <span /> Open to remote opportunities worldwide
+            <span /> Open to remote roles and client projects
           </p>
           <h1 id="hero-title">
             Abdul Qadeer
@@ -210,18 +310,21 @@ export default function Home() {
             </span>
           </h1>
           <p className="hero-description">
-            5+ years of experience across mobile and web development. I currently
-            lead a 3-developer React Native team at OPUS GEEKS, with hands-on
-            ownership of architecture, code reviews, mentoring, and production releases.
+            I lead a three-developer React Native team at OPUS GEEKS and stay
+            hands-on from architecture and code review through App Store and
+            Google Play releases.
           </p>
           <p className="hero-description">
-            I also work with React.js, Next.js, Node.js, Express.js, and MongoDB,
-            with website hosting experience on Hostinger. I bring web and backend
-            knowledge to building products across the stack.
+            In 5+ years across mobile and web, I&apos;ve worked on marketplaces,
+            subscriptions, and apps that use cameras, maps, and notifications.
+            I also build web interfaces with React and Next.js and APIs with Node.js.
           </p>
           <div className="hero-actions">
             <a className="button primary" href={interview}>
               <Mail size={18} /> Discuss a role <ArrowUpRight size={17} />
+            </a>
+            <a className="button secondary" href={projectInquiry}>
+              Discuss a project <ArrowUpRight size={17} />
             </a>
             <a
               className="button secondary"
@@ -251,7 +354,7 @@ export default function Home() {
               <span>Years in software development</span>
             </div>
             <div>
-              <strong>6</strong>
+              <strong>{projects.length}</strong>
               <span>Selected mobile projects</span>
             </div>
             <div>
@@ -272,41 +375,36 @@ export default function Home() {
           <div className="container">
             <div className="section-heading">
               <div>
-                <p className="eyebrow">01 / Selected work</p>
-                <h2 id="work-title">Built for real users.</h2>
+                <p className="eyebrow">Selected work</p>
+                <h2 id="work-title">Published mobile apps.</h2>
               </div>
               <p>
-                Mobile products I&apos;ve contributed to.
-                <br />
-                Explore the apps and my role in each.
+                Explore live apps and see my contributions to payments,
+                notifications, deep links, and production releases.
               </p>
             </div>
             <div className="project-grid">
-              {projects.map((project, index) => (
+              {projects.map((project) => (
                 <article className="project" key={project.id}>
                   <a
                     className={`project-visual ${project.tone}`}
-                    href={project.appStore}
+                    href={project.appStore ?? project.playStore}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`View ${project.name} on the App Store`}
+                    aria-label={`View ${project.name} on ${project.appStore ? "the App Store" : "Google Play"}`}
                   >
                     <div className="visual-label">
-                      <span>
-                        {String(index + 1).padStart(2, "0")} /{" "}
-                        {project.category}
-                      </span>
-                      <ArrowUpRight size={20} />
+                      <span>{project.category}</span>
+                      <ArrowUpRight size={20} aria-hidden="true" />
                     </div>
                     <Image
                       className="app-screenshot"
                       src={`/projects/${project.id}-screen.jpg`}
-                      alt={`${project.name} official App Store preview`}
+                      alt=""
                       width={320}
                       height={480}
-                      sizes="(max-width: 600px) 180px, 220px"
+                      sizes="(max-width: 360px) 280px, 320px"
                     />
-                    <span className="visual-caption">{project.name}</span>
                   </a>
                   <div className="project-body">
                     <div className="project-title">
@@ -318,49 +416,63 @@ export default function Home() {
                       />
                       <div>
                         <h3>{project.name}</h3>
-                        <p>{project.playStore ? "iOS & Android" : "iOS"}</p>
+                        <p>
+                          {project.appStore
+                            ? project.playStore ? "iOS & Android" : "iOS"
+                            : "Android"}
+                        </p>
                       </div>
                     </div>
                     <p className="project-description">{project.description}</p>
-                    <h4>My contribution</h4>
-                    <ul className="contributions">
-                      {project.contributions.map((point) => (
-                        <li key={point}>
-                          <Check size={15} />
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <ul className="stack" aria-label="Technologies">
-                      {project.stack.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
+                    {project.contributions && (
+                      <>
+                        <h4>My contribution</h4>
+                        <ul className="contributions">
+                          {project.contributions.map((point) => (
+                            <li key={point}>
+                              <Check size={15} aria-hidden="true" />
+                              <span>{point}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
+                    {project.stack && (
+                      <ul className="stack" aria-label="Technologies">
+                        {project.stack.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    )}
                     <div className="store-links">
-                      <a
-                        href={project.appStore}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        App Store <ArrowUpRight size={15} />
-                      </a>
+                      {project.appStore && (
+                        <a
+                          href={project.appStore}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${project.name} on the App Store`}
+                        >
+                          App Store <ArrowUpRight size={15} aria-hidden="true" />
+                        </a>
+                      )}
                       {project.playStore && (
                         <a
                           href={project.playStore}
                           target="_blank"
                           rel="noopener noreferrer"
+                          aria-label={`${project.name} on Google Play`}
                         >
-                          Google Play <ArrowUpRight size={15} />
+                          Google Play <ArrowUpRight size={15} aria-hidden="true" />
                         </a>
                       )}
+                      {project.iosPending && <span>iOS release pending</span>}
                     </div>
                   </div>
                 </article>
               ))}
             </div>
             <p className="work-note">
-              Product previews are from the official App Store listings.
-              Contributions describe my work within the product teams.
+              Product previews are from the official App Store and Google Play listings.
             </p>
           </div>
         </section>
@@ -371,7 +483,7 @@ export default function Home() {
         >
           <div className="container experience-layout">
             <div>
-              <p className="eyebrow">02 / Experience &amp; leadership</p>
+              <p className="eyebrow">Experience &amp; leadership</p>
               <h2 id="experience-title">
                 Hands-on engineer.
                 <br />
@@ -450,7 +562,7 @@ export default function Home() {
           <div className="container">
             <div className="section-heading">
               <div>
-                <p className="eyebrow">03 / Technical expertise</p>
+                <p className="eyebrow">Technical expertise</p>
                 <h2 id="skills-title">The stack behind the work.</h2>
               </div>
               <p>
@@ -478,17 +590,22 @@ export default function Home() {
         >
           <div className="container contact-layout">
             <div>
-              <p className="eyebrow">04 / Let&apos;s connect</p>
-              <h2 id="contact-title">Let’s build your next product.</h2>
+              <p className="eyebrow">Contact</p>
+              <h2 id="contact-title">Hiring or building an app?</h2>
               <p>
                 Open to remote Senior Software Engineer, React Native Team Lead,
-                and Full-Stack Developer roles with international teams. Let&apos;s
-                talk about your mobile app, web platform, or backend needs.
+                and Full-Stack Developer roles with international teams. I also
+                work with clients on new mobile apps, feature integrations,
+                and iOS and Android releases.
               </p>
-              <a className="button primary" href={interview}>
-                <Mail size={18} /> Start a conversation{" "}
-                <ArrowUpRight size={18} />
-              </a>
+              <div className="contact-actions">
+                <a className="button primary" href={interview}>
+                  <Mail size={18} /> Discuss a role <ArrowUpRight size={18} />
+                </a>
+                <a className="button secondary" href={projectInquiry}>
+                  Discuss a project <ArrowUpRight size={18} />
+                </a>
+              </div>
             </div>
             <div className="contact-details">
               <a href={`mailto:${email}`}>

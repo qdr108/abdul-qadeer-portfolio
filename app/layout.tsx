@@ -13,10 +13,13 @@ const spaceGrotesk = Space_Grotesk({
   weight: ["400", "500", "700"],
 });
 
+const title = "Abdul Qadeer | Senior Software Engineer & React Native Team Lead";
+const description =
+  "Explore Abdul Qadeer’s published iOS and Android apps, React Native team leadership, and full-stack work. Available for remote engineering roles and client projects.";
+
 export const metadata: Metadata = {
-  title: "Abdul Qadeer | Senior Software Engineer & React Native Team Lead",
-  description:
-    "Senior Software Engineer with 5+ years of experience. React Native Team Lead and Full-Stack Developer working with React.js, Next.js, Node.js, Express.js, MongoDB, and Hostinger. Open to remote roles worldwide.",
+  title,
+  description,
   keywords: [
     "Abdul Qadeer",
     "Senior Software Engineer",
@@ -38,17 +41,15 @@ export const metadata: Metadata = {
     "Remote",
   ],
   openGraph: {
-    title: "Abdul Qadeer | Senior Software Engineer & Full-Stack Developer",
-    description:
-      "5+ years across mobile and web development. React Native team leadership with React.js, Next.js, Node.js, Express.js, and MongoDB experience. Open to remote opportunities.",
+    title,
+    description,
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary",
-    title: "Abdul Qadeer | Senior Software Engineer & Full-Stack Developer",
-    description:
-      "Senior Software Engineer, React Native Team Lead and Full-Stack Developer. Mobile, web, and backend experience. Open to remote opportunities worldwide.",
+    title,
+    description,
   },
 };
 
