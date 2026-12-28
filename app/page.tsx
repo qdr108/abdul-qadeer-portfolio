@@ -1,3 +1,5 @@
+import Showcase from "./showcase";
+import AnimatedMain from "./animated-main";
 import Image from "next/image";
 import {
   ArrowDown,
@@ -10,6 +12,9 @@ import {
   Phone,
   Check,
   Smartphone,
+  Users,
+  Layers,
+  BriefcaseBusiness,
 } from "lucide-react";
 
 const email = "aq579733@gmail.com";
@@ -32,6 +37,21 @@ type Project = {
 );
 
 const projects: Project[] = [
+  {
+    id: "race-tracker",
+    name: "RaceTracker",
+    category: "Motorsports discovery",
+    description:
+      "Helps motorsports fans find tracks and racing events across the continental United States.",
+    contributions: [
+      "Implemented in-app subscriptions and improved the free-trial flow.",
+      "Configured Android release signing and enabled R8 code shrinking.",
+    ],
+    stack: ["React Native", "Google Play Billing", "Android R8"],
+    playStore: "https://play.google.com/store/apps/details?id=org.RaceTracker.co",
+    appStore: "https://apps.apple.com/us/app/the-racetracker/id6809799936",
+    tone: "rose",
+  },
   {
     id: "6712045315",
     name: "Wedstimate",
@@ -182,21 +202,6 @@ const projects: Project[] = [
     tone: "green",
   },
   {
-    id: "race-tracker",
-    name: "RaceTracker",
-    category: "Motorsports discovery",
-    description:
-      "Helps motorsports fans find tracks and racing events across the continental United States.",
-    contributions: [
-      "Implemented in-app subscriptions and improved the free-trial flow.",
-      "Configured Android release signing and enabled R8 code shrinking.",
-    ],
-    stack: ["React Native", "Google Play Billing", "Android R8"],
-    playStore: "https://play.google.com/store/apps/details?id=org.RaceTracker.co",
-    iosPending: true,
-    tone: "rose",
-  },
-  {
     id: "my-virtual-closet",
     name: "My Virtual Closet",
     category: "Digital wardrobe",
@@ -213,13 +218,19 @@ const projects: Project[] = [
   },
 ];
 
+const featuredApps = projects.flatMap(({ id, name, appStore }) =>
+  appStore && ["race-tracker", "6807081223", "6798393948"].includes(id)
+    ? [{ id, name: id === "6807081223" ? "AIPA" : name, appStore }]
+    : [],
+);
+
 const previousExperience = [
   {
     company: "Instant Solutions Lab",
     role: "Senior Software Engineer",
     period: "Oct 2023 – Oct 2024",
     description:
-      "Built production React Native features with TypeScript and Redux Toolkit; integrated REST APIs, Firebase, authentication, notifications, and deep links.",
+      "Built production React Native features with TypeScript and Redux Toolkit. Integrated REST APIs, Firebase, authentication, notifications, and deep links.",
   },
   {
     company: "Regex Dot Private Limited",
@@ -233,7 +244,7 @@ const previousExperience = [
     role: "JavaScript Developer",
     period: "Jan 2022 – Feb 2023",
     description:
-      "Built React.js web interfaces, reusable components, and responsive layouts using JavaScript, HTML, and CSS; integrated REST APIs and managed frontend state.",
+      "Built React.js web interfaces, reusable components, and responsive layouts using JavaScript, HTML, and CSS. Integrated REST APIs and managed frontend state.",
   },
 ];
 
@@ -296,75 +307,44 @@ export default function Home() {
           </a>
         </div>
       </header>
-      <main id="main">
+      <AnimatedMain>
         <section className="hero container" aria-labelledby="hero-title">
-          <p className="availability">
-            <span /> Open to remote roles and client projects
-          </p>
-          <h1 id="hero-title">
-            Abdul Qadeer
-            <span>
-              Senior Software Engineer
-              <br />
-              React Native Team Lead &amp; Full-Stack Developer.
-            </span>
-          </h1>
-          <p className="hero-description">
-            I lead a three-developer React Native team at OPUS GEEKS and stay
-            hands-on from architecture and code review through App Store and
-            Google Play releases.
-          </p>
-          <p className="hero-description">
-            In 5+ years across mobile and web, I&apos;ve worked on marketplaces,
-            subscriptions, and apps that use cameras, maps, and notifications.
-            I also build web interfaces with React and Next.js and APIs with Node.js.
-          </p>
-          <div className="hero-actions">
-            <a className="button primary" href={interview}>
-              <Mail size={18} /> Discuss a role <ArrowUpRight size={17} />
-            </a>
-            <a className="button secondary" href={projectInquiry}>
-              Discuss a project <ArrowUpRight size={17} />
-            </a>
-            <a
-              className="button secondary"
-              href="/resume.pdf"
-              download="Abdul-Qadeer-Resume.pdf"
-            >
-              <Download size={18} /> Download resume
-            </a>
-            <a className="text-link" href="#projects">
-              Explore my work <ArrowDown size={16} />
-            </a>
+          <div className="intro">
+            <p className="availability">
+              <span /> Available for remote roles &amp; projects
+            </p>
+            <h1 id="hero-title">Abdul <span>Qadeer.</span></h1>
+            <p className="role">Senior Software Engineer</p>
+            <p className="hero-description">
+              React Native Team Lead at OPUS GEEKS. I lead three developers
+              and build apps for iOS, Android and the web.
+            </p>
+            <div className="hero-actions">
+              <a className="button primary" href="#projects">
+                View my work <ArrowDown size={17} />
+              </a>
+              <a className="button secondary" href="/resume.pdf" download="Abdul-Qadeer-Resume.pdf">
+                <Download size={17} /> Download resume
+              </a>
+            </div>
+            <div className="hero-meta">
+              <span>
+                <MapPin size={15} /> Karachi, Pakistan
+              </span>
+              <a href={linkedin} target="_blank" rel="noopener noreferrer">
+                <Linkedin size={15} /> LinkedIn <ArrowUpRight size={13} />
+              </a>
+              <a href={github} target="_blank" rel="noopener noreferrer">
+                <Github size={15} /> GitHub <ArrowUpRight size={13} />
+              </a>
+            </div>
           </div>
-          <div className="hero-meta">
-            <span>
-              <MapPin size={15} /> Karachi, Pakistan
-            </span>
-            <a href={linkedin} target="_blank" rel="noopener noreferrer">
-              <Linkedin size={15} /> LinkedIn <ArrowUpRight size={13} />
-            </a>
-            <a href={github} target="_blank" rel="noopener noreferrer">
-              <Github size={15} /> GitHub <ArrowUpRight size={13} />
-            </a>
-          </div>
+          <Showcase apps={featuredApps} />
           <div className="proof-strip">
-            <div>
-              <strong>5+</strong>
-              <span>Years in software development</span>
-            </div>
-            <div>
-              <strong>{projects.length}</strong>
-              <span>Selected mobile projects</span>
-            </div>
-            <div>
-              <strong>3</strong>
-              <span>Developers led at Opus Geeks</span>
-            </div>
-            <div>
-              <Smartphone size={28} />
-              <span>App Store &amp; Google Play releases</span>
-            </div>
+            <div><BriefcaseBusiness /><strong>5+</strong><span>Years of experience</span></div>
+            <div><Smartphone /><strong>{projects.length}</strong><span>Published apps</span></div>
+            <div><Layers /><strong>{projects.filter((app) => app.appStore && app.playStore).length}</strong><span>Apps on both stores</span></div>
+            <div><Users /><strong>3</strong><span>Developers led</span></div>
           </div>
         </section>
         <section
@@ -378,14 +358,19 @@ export default function Home() {
                 <p className="eyebrow">Selected work</p>
                 <h2 id="work-title">Published mobile apps.</h2>
               </div>
-              <p>
-                Explore live apps and see my contributions to payments,
-                notifications, deep links, and production releases.
-              </p>
+              <fieldset className="filters">
+                <legend className="sr-only">Filter projects by experience</legend>
+                {["All apps", "Payments", "Firebase", "Maps & camera"].map((label, index) => (
+                  <label key={label}>
+                    <input type="radio" name="focus" value={index} defaultChecked={index === 0} />
+                    <span>{label}</span>
+                  </label>
+                ))}
+              </fieldset>
             </div>
             <div className="project-grid">
               {projects.map((project) => (
-                <article className="project" key={project.id}>
+                <article className="project" key={project.id} data-stack={project.stack?.join(" ")}>
                   <a
                     className={`project-visual ${project.tone}`}
                     href={project.appStore ?? project.playStore}
@@ -640,7 +625,7 @@ export default function Home() {
             </div>
           </div>
         </section>
-      </main>
+      </AnimatedMain>
       <footer className="container footer">
         <span>
           Abdul Qadeer <span className="footer-dot">/</span> Senior Software
