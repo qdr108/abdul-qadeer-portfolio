@@ -134,7 +134,9 @@ function Card({ p }: { p: Project | Study }) {
 }
 export default async function Home() {
   await connection();
-  const { software, reactNative } = experienceYears();
+  const { software: completedYears, reactNative } = experienceYears();
+  // Match the résumé's 5+ headline until the next annual increase.
+  const software = Math.max(5, completedYears);
   const highlights = [
     [BriefcaseBusiness, `${software}+ Years`, "In software development"],
     [Smartphone, "15+", "Apps I helped publish"],
