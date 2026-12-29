@@ -1,69 +1,82 @@
-import type { Metadata } from "next";
-import { Manrope, Space_Grotesk } from "next/font/google";
+import Link from "next/link";
+import localFont from "next/font/local";
+import { ArrowUpRight, ArrowUp, Mail } from "lucide-react";
+import { email, interview, projectInquiry } from "./data";
+import { Resume, Social } from "./shared";
 import "./globals.css";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
+const geist = localFont({
+  src: "./fonts/geist-latin-wght-normal.woff2",
+  weight: "100 900",
 });
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-});
-
-const title = "Abdul Qadeer | Senior Software Engineer & React Native Team Lead";
-const description =
-  "Explore Abdul Qadeer’s published iOS and Android apps, React Native team leadership, and full-stack work. Available for remote engineering roles and client projects.";
-
-export const metadata: Metadata = {
-  title,
-  description,
-  keywords: [
-    "Abdul Qadeer",
-    "Senior Software Engineer",
-    "Full-Stack Developer",
-    "React Native Team Lead",
-    "React.js",
-    "Next.js",
-    "Node.js",
-    "Express.js",
-    "MongoDB",
-    "Hostinger",
-    "React Native Engineer",
-    "React Native Developer",
-    "Mobile Team Lead",
-    "TypeScript",
-    "iOS",
-    "Android",
-    "Karachi",
-    "Remote",
-  ],
-  openGraph: {
-    title,
-    description,
-    type: "website",
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary",
-    title,
-    description,
-  },
-};
-
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <html
-      lang="en"
-      className={`${manrope.variable} ${spaceGrotesk.variable} h-full scroll-smooth antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={geist.className}>
+      <body>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        <header>
+          <div className="wrap bar">
+            <Link prefetch={false} className="brand" href="/#main">
+              <span>AQ</span> Abdul Qadeer
+            </Link>
+            <nav aria-label="Main">
+              {["Work", "Leadership", "Experience", "Skills"].map((label) => (
+                <Link
+                  prefetch={false}
+                  key={label}
+                  href={
+                    "/#" + (label === "Work" ? "projects" : label.toLowerCase())
+                  }
+                >
+                  {label}
+                </Link>
+              ))}
+            </nav>
+            <a className="button dark" href="#contact">
+              Let’s talk <ArrowUpRight />
+            </a>
+          </div>
+        </header>
+        <main id="main">{children}</main>
+        <footer id="contact">
+          <div className="wrap">
+            <div className="split">
+              <div>
+                <p className="kicker">Contact</p>
+                <h2>Discuss an engineering role</h2>
+                <p>
+                  I’m open to remote React Native and mobile team lead roles.
+                </p>
+                <div className="actions">
+                  <a href={interview} className="button primary">
+                    <Mail /> {email}
+                  </a>
+                  <Resume />
+                </div>
+              </div>
+              <div className="contacts">
+                <Social />
+                <a href="tel:+923131104203">+92 313-1104203</a>
+                <a href={projectInquiry}>
+                  Project inquiry <ArrowUpRight />
+                </a>
+              </div>
+            </div>
+            <div className="bottom">
+              <span>Abdul Qadeer · Karachi, Pakistan</span>
+              <a href="#main">
+                Back to top <ArrowUp />
+              </a>
+            </div>
+          </div>
+        </footer>
+      </body>
     </html>
   );
 }
