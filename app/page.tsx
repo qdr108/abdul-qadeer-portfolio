@@ -35,6 +35,7 @@ import {
   Schema,
   meta,
 } from "./shared";
+import HomeMotion from "./home-motion";
 import Showcase from "./showcase";
 
 export const metadata = meta(
@@ -145,6 +146,7 @@ export default async function Home() {
   ] as const;
   return (
     <>
+      <HomeMotion />
       <Schema
         data={{
           "@type": "Person",
