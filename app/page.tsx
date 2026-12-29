@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { connection } from "next/server";
+import { experienceYears } from "./experience";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -39,7 +41,6 @@ export const metadata = meta(
   "Abdul Qadeer | " + title,
   "Explore 12 published apps and six case studies by Abdul Qadeer, a senior React Native engineer leading three developers in Karachi and open to remote roles.",
 );
-export const revalidate = 86400;
 
 const leadership = [
   [
@@ -131,15 +132,11 @@ function Card({ p }: { p: Project | Study }) {
     </article>
   );
 }
-export default function Home() {
-  const now = new Date();
-  const months = (now.getUTCFullYear() - 2022) * 12 + now.getUTCMonth();
-  const duration =
-    Math.floor(months / 12) +
-    " yr" +
-    (months % 12 ? " " + (months % 12) + " mo" : "");
+export default async function Home() {
+  await connection();
+  const { software, reactNative } = experienceYears();
   const highlights = [
-    [BriefcaseBusiness, duration, "In software engineering"],
+    [BriefcaseBusiness, `${software}+ Years`, "In software development"],
     [Smartphone, "15+", "Apps I helped publish"],
     [LayoutGrid, featured.length + others.length, "Published apps shown"],
     [Users, "3", "Developers I lead"],
@@ -276,9 +273,9 @@ export default function Home() {
             <p className="kicker">Career</p>
             <h2>Experience</h2>
             <p>
-              Software engineering since January 2022.
+              {software}+ Years of Software Development Experience
               <br />
-              React Native since February 2023.
+              {reactNative}+ Years of React Native Experience
             </p>
             <Resume />
           </div>
